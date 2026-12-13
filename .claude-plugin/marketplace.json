@@ -1,0 +1,15 @@
+{
+  "name": "a2z-factory",
+  "description": "a2z-factory 플러그인 하나를 담은 마켓플레이스",
+  "owner": {
+    "name": "HYEON-DEV",
+    "url": "https://github.com/HYEON-DEV"
+  },
+  "plugins": [
+    {
+      "name": "a2z-factory",
+      "source": "./",
+      "description": "1인 서비스 A to Z 개발·운영 워크플로우: 단계별 계약(슬롯)과 교체 가능한 카트리지"
+    }
+  ]
+}

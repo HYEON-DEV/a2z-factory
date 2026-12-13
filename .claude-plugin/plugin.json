@@ -1,0 +1,16 @@
+{
+  "name": "a2z-factory",
+  "version": "0.1.0",
+  "description": "1인 서비스 A to Z 개발·운영 워크플로우: 단계별 계약(슬롯)과 교체 가능한 카트리지",
+  "author": {
+    "name": "HYEON-DEV",
+    "url": "https://github.com/HYEON-DEV"
+  },
+  "repository": "https://github.com/HYEON-DEV/a2z-factory",
+  "keywords": [
+    "workflow",
+    "solo",
+    "sdlc",
+    "operations"
+  ]
+}
