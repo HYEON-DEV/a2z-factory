@@ -2,7 +2,7 @@
 
 어떤 카트리지를 끼우든 이 계약을 채워야 끝난다.
 
-- 읽는 것: 요청(글 또는 GitHub 이슈), 기존 `docs/spec.md`와 `docs/spec/*.md`, 저장소(있으면)
+- 읽는 것: 요청(글 또는 GitHub 이슈), 기존 `docs/spec.md`와 `docs/spec/*.md`, 저장소(있으면), 기본 원칙 `contracts/principles.md`
 - 남기는 것: 기능 스펙 `docs/spec/<기능>.md` (아래 형식). 목차 `docs/spec.md`의 기능 목록 링크
 - 끝나는 조건: `scripts/check-spec.py`가 완료(0). 모든 요구에 결정과 이유, 요구마다 기대값, 전제 표, 미확인 없음, 상태가 승인
 

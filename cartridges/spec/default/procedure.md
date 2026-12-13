@@ -1,6 +1,6 @@
 # spec 기본 카트리지
 
-요청 하나를 기능 스펙으로 만든다. 결과 형식은 `<플러그인 루트>/contracts/spec.md`를 따른다. 기술 점검 항목은 이 폴더의 `checklist.md`다.
+요청 하나를 기능 스펙으로 만든다. 결과 형식은 `<플러그인 루트>/contracts/spec.md`를 따른다. 기술 점검 항목은 이 폴더의 `checklist.md`다. `<플러그인 루트>/contracts/principles.md`의 기본 원칙은 묻지 않고 따른다.
 
 ## 1. 읽기
 

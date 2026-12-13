@@ -4,6 +4,7 @@
 
 - `<플러그인 루트>/contracts/architect.md`: 결과 형식, 사람에게 보여 주는 것
 - `<플러그인 루트>/contracts/architect-checklist.md`: 관점 24개와 흔히 놓치는 것
+- `<플러그인 루트>/contracts/principles.md`: 사용자가 정한 기본 원칙. 묻지 않고 따른다. 다르게 정해야 하면 결정·이유에 "원칙과 다름"과 이유를 쓴다
 
 ## 절차
 
