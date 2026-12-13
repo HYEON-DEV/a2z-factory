@@ -1,0 +1,17 @@
+{
+  "description": "a2z-factory 가드레일: 배포·삭제·DB 변경·강제 푸시·병합 명령은 실행 전에 사람에게 확인받는다",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/guard.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

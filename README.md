@@ -17,7 +17,9 @@
 | design | 0.4.0: 목업 3안을 보고 고르기, 화면 상태·반응형·접근성, DESIGN.md(Impeccable 형식). 카트리지 `default`, `impeccable` |
 | build | 0.5.0: 기대값을 먼저 테스트로(번호로 추적), 실패 확인 후 구현, 테스트 약화 감시, 커밋은 제안만 |
 | verify | 0.6.0: 테스트 재실행, 주장 종류별 증거(단위·통합 테스트, 화면 캡처, 로그), 다른 모델의 적대적 리뷰, PR 본문 초안 |
-| intake · ship · operate · next | 아직 없음 |
+| ship | 0.7.0: 출시 전 보안·미리보기·성능 점검, 출시 판단 세 칸, PR 만들기(병합은 사람), runbook대로 배포와 배포 후 확인 |
+| 가드레일 훅 | 0.7.0: 배포·삭제·DB 변경·강제 푸시·병합 명령은 실행 전에 확인 요청 |
+| intake · operate · next | 아직 없음 |
 
 ## 설치
 
@@ -99,6 +101,19 @@ claude mcp add playwright --scope project -- npx -y @playwright/mcp@0.0.87 --hea
 
 없으면 화면 행은 "미실행"으로 남습니다.
 
+## ship 쓰기
+
+```
+/a2z-factory:ship docs/spec/<기능>.md            # 출시 판단과 PR
+/a2z-factory:ship docs/spec/<기능>.md --deploy   # 사람이 병합한 뒤 배포
+```
+
+병합은 사람이 합니다. push, PR 만들기, 배포는 하기 전에 묻습니다.
+
+## 가드레일 훅
+
+플러그인을 켠 저장소에서는 배포(`fly deploy`, `vercel --prod` 등), 삭제(`rm -r`, `kubectl delete` 등), DB 변경, 강제 푸시, `gh pr merge` 같은 명령을 실행하기 전에 확인을 요청합니다(`scripts/guard.py`). 사람이 없는 실행(`claude -p`)에서는 막힙니다.
+
 ## architect 쓰기
 
 ```
@@ -115,6 +130,7 @@ python3 scripts/check-design.py docs/spec/<기능>.md
 python3 scripts/check-architect.py docs/spec/<기능>.md
 python3 scripts/check-build.py docs/spec/<기능>.md --base <시작 커밋|EMPTY>
 python3 scripts/check-verify.py docs/spec/<기능>.md
+python3 scripts/check-ship.py docs/spec/<기능>.md [--runbook]
 ```
 
 ## 개발
