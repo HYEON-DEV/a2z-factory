@@ -1,0 +1,40 @@
+# a2z-factory operate: 매일 관측 수집과 알림 (AI 없음)
+# operate setup 이 서비스 저장소 .github/workflows/ops-alert.yml 로 복사한다.
+# 관측 명령이 GitHub 실행기에서 닿을 수 있는 소스(공개 주소)일 때만 쓴다.
+# 이상이 있으면 "운영 알림" 이슈를 열거나 댓글을 단다. GitHub 알림 메일이 곧 알림이다.
+name: ops-alert
+
+on:
+  schedule:
+    - cron: "0 0 * * *"   # 매일 00:00 UTC = 09:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 관측 수집
+        id: collect
+        run: |
+          set +e
+          python3 .a2z/bin/ops-collect.py --repo . > ops-result.md
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat ops-result.md
+      - name: 이상이면 알림 이슈
+        if: steps.collect.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="운영 알림"
+          num=$(gh issue list --state open --search "in:title $title" --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file ops-result.md
+          else
+            gh issue create --title "$title" --body-file ops-result.md
+          fi

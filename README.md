@@ -17,9 +17,11 @@
 | design | 0.4.0: 목업 3안을 보고 고르기, 화면 상태·반응형·접근성, DESIGN.md(Impeccable 형식). 카트리지 `default`, `impeccable` |
 | build | 0.5.0: 기대값을 먼저 테스트로(번호로 추적), 실패 확인 후 구현, 테스트 약화 감시, 커밋은 제안만 |
 | verify | 0.6.0: 테스트 재실행, 주장 종류별 증거(단위·통합 테스트, 화면 캡처, 로그), 다른 모델의 적대적 리뷰, PR 본문 초안 |
-| ship | 0.7.0: 출시 전 보안·미리보기·성능 점검, 출시 판단 세 칸, PR 만들기(병합은 사람), runbook대로 배포와 배포 후 확인 |
+| ship | 0.7.0: 출시 전 보안·미리보기·성능 점검, 출시 판단 세 칸, PR 만들기(병합은 사람) |
+| deploy | 0.8.0: 배포 방법을 처음 한 번 묻고 카트리지로 기록, 배포·배포 후 확인·롤백·관측을 runbook에. 카트리지 `local-compose`, `default`(직접 적은 명령), `none` |
+| operate | 0.8.0: setup(알림·장애 대응·백업과 실제 복구 연습·로깅 규칙), report(정상·주의·확인 필요와 할 일 3개), incident |
 | 가드레일 훅 | 0.7.0: 배포·삭제·DB 변경·강제 푸시·병합 명령은 실행 전에 확인 요청 |
-| intake · operate · next | 아직 없음 |
+| intake · next | 아직 없음 |
 
 ## 설치
 
@@ -104,11 +106,28 @@ claude mcp add playwright --scope project -- npx -y @playwright/mcp@0.0.87 --hea
 ## ship 쓰기
 
 ```
-/a2z-factory:ship docs/spec/<기능>.md            # 출시 판단과 PR
-/a2z-factory:ship docs/spec/<기능>.md --deploy   # 사람이 병합한 뒤 배포
+/a2z-factory:ship docs/spec/<기능>.md
 ```
 
-병합은 사람이 합니다. push, PR 만들기, 배포는 하기 전에 묻습니다.
+병합은 사람이 합니다. push와 PR 만들기는 하기 전에 묻습니다.
+
+## deploy 쓰기
+
+```
+/a2z-factory:deploy [PR 번호]
+```
+
+처음 부르면 배포 방법을 묻고 `.a2z/cartridges.yml`에 `deploy: <카트리지>`로 남깁니다. 이후에는 묻지 않고 그대로 배포합니다. 회사·개인 환경에 묶인 배포 방법은 공개 플러그인에 두지 않고 비공개 카트리지 폴더(`~/.a2z/cartridges/deploy/<이름>/procedure.md`)에 둡니다.
+
+## operate 쓰기
+
+```
+/a2z-factory:operate setup              # 처음 한 번
+/loop 24h /a2z-factory:operate report   # 매일 보고 (세션 안)
+/a2z-factory:operate incident <증상>
+```
+
+AI API 키 없이 돕니다. 사람이 없을 때의 알림은 AI 없는 스크립트(`ops-collect.py`)와 GitHub Actions 예약 실행이 맡고, 판단과 할 일 3개는 세션에서 냅니다.
 
 ## 가드레일 훅
 
@@ -130,7 +149,9 @@ python3 scripts/check-design.py docs/spec/<기능>.md
 python3 scripts/check-architect.py docs/spec/<기능>.md
 python3 scripts/check-build.py docs/spec/<기능>.md --base <시작 커밋|EMPTY>
 python3 scripts/check-verify.py docs/spec/<기능>.md
-python3 scripts/check-ship.py docs/spec/<기능>.md [--runbook]
+python3 scripts/check-ship.py docs/spec/<기능>.md
+python3 scripts/check-deploy.py
+python3 scripts/check-operate.py
 ```
 
 ## 개발

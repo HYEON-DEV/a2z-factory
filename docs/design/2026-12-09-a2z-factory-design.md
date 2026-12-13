@@ -125,6 +125,8 @@ verify 구현(2026-12-14): 증거와 PR 본문 초안은 `.a2z/tmp/evidence/<기
 
 ship 구현(2026-12-14): PR 단계와 배포 단계로 나눈다. security 에이전트(다른 모델)의 보안 점검과 미리보기·성능 점검을 출시 판단 세 칸으로 묶고, 출시 중단이 있으면 PR을 만들지 않고 build로 돌려보낸다. 병합은 사람. 배포는 서비스 `docs/runbook.md`의 배포·배포 후 확인·롤백 절을 따른다(operate가 나머지를 채운다). 가드레일 훅(`hooks/hooks.json` → `scripts/guard.py`)이 위험 명령을 실행 전에 확인받는다. 화면 캡처는 PR에 붙이지 않는다(사용자 결정).
 
+deploy·operate 구현(2026-12-14): 배포 방법은 프로젝트마다 다르므로(사용자 제안) ship에서 떼어 deploy 슬롯으로 두고, 처음 한 번 사람에게 물어 카트리지로 기록한 뒤 따른다(Pavan "쓰던 도구 위에 얹는다", 이호연 "판단 질문은 사람에게, 미리 선언"). 사용자가 생각하는 배포 방법은 로컬, VIOLA, 맥미니(Cloudflare Tunnel·Tailscale) 셋이다. 회사·개인 환경에 묶인 카트리지는 비공개 폴더(`~/.a2z/cartridges/`)에 둔다. AI API 키를 쓰지 않으므로(사용자 결정) 무인 알림은 AI 없는 `ops-collect.py`와 GitHub Actions, 판단은 세션의 `/loop`로 나눈다.
+
 단계 표의 spec.md는 해당 기능의 `docs/spec/<기능>.md`를 뜻한다. 여러 기능에 걸친 결정만 `docs/spec.md`에 쓴다.
 
 `next`는 열린 worktree 전부의 상태(브랜치, 기능 스펙, PR)를 읽고 작업별 다음 단계를 알려 준다.

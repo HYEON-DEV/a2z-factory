@@ -1,7 +1,7 @@
 ---
 name: ship
-description: 검증된 기능을 내놓는다. 출시 전 보안·미리보기·성능 점검으로 출시 판단(출시 중단 / 조건부 출시 / 출시 후 개선)을 내고, 증거가 담긴 PR을 만든다. 사람이 병합하면 --deploy 로 runbook대로 배포하고 배포 후 상태를 확인한다. 병합은 하지 않는다. "PR 만들어줘", "출시", "배포", "내보내자" 같은 요청에 쓴다.
-argument-hint: <기능 스펙 경로> [--deploy] [--cartridge <이름>]
+description: 검증된 기능을 내놓을 준비를 한다. 출시 전 보안·미리보기·성능 점검으로 출시 판단(출시 중단 / 조건부 출시 / 출시 후 개선)을 내고, 증거가 담긴 PR을 만든다. 병합은 사람이 하고, 배포는 deploy 스킬이 한다. "PR 만들어줘", "출시 준비", "내보내자" 같은 요청에 쓴다.
+argument-hint: <기능 스펙 경로> [--cartridge <이름>]
 ---
 
 # ship 슬롯
@@ -18,7 +18,7 @@ argument-hint: <기능 스펙 경로> [--deploy] [--cartridge <이름>]
 python3 <플러그인 루트>/scripts/cartridge.py ship --repo . [--cartridge <이름>]
 ```
 
-- 출력 JSON의 `kind`가 `builtin`이면 `path`의 절차 파일을 읽고 그대로 따른다. `--deploy` 인자도 넘긴다.
+- 출력 JSON의 `kind`가 `builtin`이면 `path`의 절차 파일을 읽고 그대로 따른다.
 - `adapter`면 `path`의 어댑터를 읽고 따른다.
 - 종료 코드가 2면 출력된 오류를 사람에게 그대로 보여 주고 멈춘다.
 
@@ -29,13 +29,12 @@ python3 <플러그인 루트>/scripts/cartridge.py ship --repo . [--cartridge <�
 ## 3. 계약 검사
 
 ```bash
-python3 <플러그인 루트>/scripts/check-ship.py docs/spec/<기능>.md            # PR 단계
-python3 <플러그인 루트>/scripts/check-ship.py docs/spec/<기능>.md --runbook  # 배포 단계
+python3 <플러그인 루트>/scripts/check-ship.py docs/spec/<기능>.md
 ```
 
 - `형식 오류`(2): 카트리지 절차로 돌아가 고치고 다시 검사한다.
 - `미완`(1): 출시 중단 항목이 있다. PR을 만들지 않고, 항목과 함께 "build로 돌아가야 함"을 알린다.
-- `완료`(0): PR 단계는 PR이 만들어졌을 때, 배포 단계는 배포 후 확인이 통과했을 때 끝났다고 말한다.
+- `완료`(0): PR이 만들어졌을 때 끝났다고 말한다.
 
 ## 4. 사람에게 보여 주기
 

@@ -24,28 +24,6 @@ def judgment(stop="- 없음", cond="- 화면 계산이 JS로 따로 있음: 첫 
     return "\n".join(out)
 
 
-RUNBOOK = """# 정산 운영
-
-## 배포
-
-```bash
-fly deploy
-```
-
-## 배포 후 확인
-
-```bash
-curl -fsS https://split.example/health
-```
-
-## 롤백
-
-```bash
-fly releases rollback
-```
-"""
-
-
 class CheckShipTest(unittest.TestCase):
     def test_complete(self):
         self.assertEqual(cs.check_pr(judgment())[0], cs.DONE)
@@ -67,14 +45,6 @@ class CheckShipTest(unittest.TestCase):
     def test_missing_section(self):
         self.assertEqual(cs.check_pr("# x\n\n## 증거\n")[0], cs.INVALID)
 
-    def test_runbook_complete(self):
-        self.assertEqual(cs.check_runbook(RUNBOOK)[0], cs.DONE)
-
-    def test_runbook_missing_section_or_command(self):
-        self.assertEqual(cs.check_runbook(RUNBOOK.replace("## 롤백", "## 기타"))[0], cs.INVALID)
-        self.assertEqual(cs.check_runbook(RUNBOOK.replace("fly releases rollback", "").replace("```bash\n\n```", "사람이 알아서"))[0], cs.INVALID)
-        self.assertEqual(cs.check_runbook(None)[0], cs.INVALID)
-
     def test_cli(self):
         with tempfile.TemporaryDirectory() as d:
             repo = pathlib.Path(d)
@@ -86,9 +56,8 @@ class CheckShipTest(unittest.TestCase):
             run = lambda *a: subprocess.run([sys.executable, str(SCRIPT), "docs/spec/split.md", *a],
                                             cwd=repo, capture_output=True, text=True)
             self.assertEqual(run().returncode, cs.DONE)
-            self.assertEqual(run("--runbook").returncode, cs.INVALID)
-            (repo / "docs" / "runbook.md").write_text(RUNBOOK)
-            self.assertEqual(run("--runbook").returncode, cs.DONE)
+            (ev / "pr-body.md").write_text(judgment(stop="- 남의 정산이 보임"))
+            self.assertEqual(run().returncode, cs.INCOMPLETE)
 
 
 if __name__ == "__main__":

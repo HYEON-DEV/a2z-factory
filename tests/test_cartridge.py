@@ -29,15 +29,20 @@ class Fixture:
         (self.plugin / "cartridges" / "design" / "default").mkdir(parents=True)
         (self.plugin / "cartridges" / "design" / "default" / "procedure.md").write_text("x")
         (self.plugin / "adapters").mkdir()
-        (self.plugin / "adapters" / "impeccable.md").write_text("x")
+        (self.plugin / "adapters" / "impeccable.md").write_text("# x\n\n- 슬롯: design\n")
         self.repo.mkdir()
+        self.private = base / "private"
+        (self.private / "deploy" / "viola").mkdir(parents=True)
+        (self.private / "deploy" / "viola" / "procedure.md").write_text("x")
+        (self.plugin / "cartridges" / "deploy" / "default").mkdir(parents=True)
+        (self.plugin / "cartridges" / "deploy" / "default" / "procedure.md").write_text("x")
 
     def config(self, text):
         (self.repo / ".a2z").mkdir(exist_ok=True)
         (self.repo / ".a2z" / "cartridges.yml").write_text(text)
 
     def pick(self, slot, override=None):
-        return cg.resolve(slot, self.repo, self.plugin, override)
+        return cg.resolve(slot, self.repo, self.plugin, override, private=self.private)
 
 
 class CartridgeTest(unittest.TestCase):
@@ -84,6 +89,29 @@ class CartridgeTest(unittest.TestCase):
         self.f.config("spec lean\n")
         with self.assertRaises(cg.CartridgeError):
             self.f.pick("spec")
+
+    def test_private_cartridge(self):
+        self.f.config("deploy: viola\n")
+        r = self.f.pick("deploy")
+        self.assertEqual((r["cartridge"], r["kind"], r["configured"]), ("viola", "private", True))
+
+    def test_configured_flag(self):
+        self.assertFalse(self.f.pick("deploy")["configured"])
+        self.f.config("deploy: default\n")
+        self.assertTrue(self.f.pick("deploy")["configured"])
+
+    def test_private_slot_only(self):
+        (self.f.private / "lab" / "x").mkdir(parents=True)
+        (self.f.private / "lab" / "x" / "procedure.md").write_text("x")
+        self.assertEqual(self.f.pick("lab", "x")["kind"], "private")
+
+    def test_list_choices(self):
+        names = [c["cartridge"] for c in cg.choices("deploy", self.f.plugin, private=self.f.private)]
+        self.assertEqual(names, ["default", "viola"])
+
+    def test_adapter_only_for_its_slot(self):
+        with self.assertRaises(cg.CartridgeError):
+            self.f.pick("spec", "impeccable")
 
     def test_cli_on_real_plugin(self):
         with tempfile.TemporaryDirectory() as repo:
