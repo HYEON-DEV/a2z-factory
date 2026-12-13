@@ -16,7 +16,8 @@
 | architect | 0.2.0: 전제 목록, 관점 24개 점검표, 스택별 함정 목록, 방안 비교, 실측, 다른 모델의 적대적 리뷰, 계약 검사 |
 | design | 0.4.0: 목업 3안을 보고 고르기, 화면 상태·반응형·접근성, DESIGN.md(Impeccable 형식). 카트리지 `default`, `impeccable` |
 | build | 0.5.0: 기대값을 먼저 테스트로(번호로 추적), 실패 확인 후 구현, 테스트 약화 감시, 커밋은 제안만 |
-| intake · verify · ship · operate · next | 아직 없음 |
+| verify | 0.6.0: 테스트 재실행, 주장 종류별 증거(단위·통합 테스트, 화면 캡처, 로그), 다른 모델의 적대적 리뷰, PR 본문 초안 |
+| intake · ship · operate · next | 아직 없음 |
 
 ## 설치
 
@@ -84,6 +85,20 @@ echo "design: impeccable" >> .a2z/cartridges.yml
 
 스펙이 승인되고 미확인이 없어야 시작합니다. 기대값 번호(`E1`…)를 테스트에 적어 추적하고, 테스트 명령은 서비스 `CLAUDE.md`의 `- 테스트: <명령>` 줄을 씁니다. 커밋은 하지 않고 메시지만 제안합니다.
 
+## verify 쓰기
+
+```
+/a2z-factory:verify docs/spec/<기능>.md --base <build 시작 커밋>
+```
+
+증거와 PR 본문 초안은 `.a2z/tmp/evidence/<기능>/`에 생깁니다(커밋하지 않음). 화면 증거는 Playwright MCP로 찍습니다. 그 서비스 저장소에만 붙입니다.
+
+```bash
+claude mcp add playwright --scope project -- npx -y @playwright/mcp@0.0.87 --headless --isolated --output-dir .a2z/tmp/playwright
+```
+
+없으면 화면 행은 "미실행"으로 남습니다.
+
 ## architect 쓰기
 
 ```
@@ -99,6 +114,7 @@ python3 scripts/check-spec.py docs/spec/<기능>.md        # 0 완료 · 1 미�
 python3 scripts/check-design.py docs/spec/<기능>.md
 python3 scripts/check-architect.py docs/spec/<기능>.md
 python3 scripts/check-build.py docs/spec/<기능>.md --base <시작 커밋|EMPTY>
+python3 scripts/check-verify.py docs/spec/<기능>.md
 ```
 
 ## 개발
