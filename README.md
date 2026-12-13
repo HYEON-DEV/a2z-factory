@@ -12,8 +12,9 @@
 
 | 단계 | 상태 |
 |---|---|
+| spec | 0.3.0: 필요한 것만 묻는 인터뷰, 요구·결정·이유, 기대값과 경계 조건, 실행 환경·스택·비기능 전제, 승인 상태, 계약 검사 |
 | architect | 0.2.0: 전제 목록, 관점 24개 점검표, 스택별 함정 목록, 방안 비교, 실측, 다른 모델의 적대적 리뷰, 계약 검사 |
-| intake · spec · design · build · verify · ship · operate · next | 아직 없음 |
+| intake · design · build · verify · ship · operate · next | 아직 없음 |
 
 ## 설치
 
@@ -32,6 +33,32 @@ claude plugin install a2z-factory@a2z-factory --scope local     # 나에게만
 claude --plugin-dir /path/to/a2z-factory
 ```
 
+## 구조
+
+```
+skills/<슬롯>/SKILL.md         슬롯: 카트리지를 고르고 계약을 검사한다
+contracts/<슬롯>.md            슬롯 계약: 읽는 것 · 남기는 것 · 끝나는 조건 · 결과 형식
+cartridges/<슬롯>/<이름>/      카트리지: 실제로 일하는 절차 (default가 기본)
+adapters/<이름>.md             외부 스킬을 카트리지로 끼우는 지침
+scripts/check-<슬롯>.py        계약 검사 (0 완료 · 1 미완 · 2 형식 오류)
+traps/                         스택별 함정 목록
+```
+
+카트리지 바꾸기: 서비스 저장소에 `.a2z/cartridges.yml`을 두고 `<슬롯>: <카트리지>`를 한 줄씩 씁니다. 없으면 `default`입니다. 한 번만 바꿀 때는 호출 인자 `--cartridge <이름>`을 씁니다.
+
+```yaml
+spec: default
+design: impeccable
+```
+
+## spec 쓰기
+
+```
+/a2z-factory:spec <요청 또는 이슈 번호>
+```
+
+결과는 `docs/spec/<기능>.md`에 남습니다. 승인하면 상태가 `승인 (날짜)`로 바뀝니다.
+
 ## architect 쓰기
 
 ```
@@ -43,7 +70,8 @@ claude --plugin-dir /path/to/a2z-factory
 계약 검사는 따로 돌릴 수도 있습니다.
 
 ```bash
-python3 scripts/check-architect.py docs/spec/<기능>.md   # 0 완료 · 1 미완 · 2 형식 오류
+python3 scripts/check-spec.py docs/spec/<기능>.md        # 0 완료 · 1 미완 · 2 형식 오류
+python3 scripts/check-architect.py docs/spec/<기능>.md
 ```
 
 ## 개발

@@ -104,6 +104,8 @@ CLAUDE.md         목적 한 줄 + 명령 + 함정 + 위 문서 링크
 
 초기 카트리지: design = **Impeccable**(pbakaus/impeccable), 나머지 = 기본 카트리지.
 
+파일 구조 (2026-12-14, spec 단계와 함께 정함): 슬롯은 `skills/<슬롯>/SKILL.md`(카트리지 선택과 계약 검사)와 `contracts/<슬롯>.md`(계약), 카트리지는 `cartridges/<슬롯>/<이름>/`, 외부 스킬 어댑터는 `adapters/<이름>.md`. 설정 파일은 서비스 저장소의 `.a2z/cartridges.yml`(`<슬롯>: <이름>` 한 줄씩), 선택은 `scripts/cartridge.py`가 한다. 점검표처럼 품질 하한선이 되는 것은 카트리지가 아니라 계약에 둔다.
+
 ## 9. 단계별 계약
 
 | 단계 | 읽는 것 | 남기는 것 | 끝나는 조건 |

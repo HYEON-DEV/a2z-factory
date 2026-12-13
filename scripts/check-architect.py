@@ -2,7 +2,7 @@
 """architect 슬롯의 계약 검사.
 
 파일 안의 "## 기술 결정:" 절을 전부 읽어 판정한다.
-형식은 skills/architect/output-format.md, 관점 목록은 skills/architect/checklist.md 의 표를 따른다.
+형식은 contracts/architect.md, 관점 목록은 contracts/architect-checklist.md 의 표를 따른다.
 
 종료 코드
 - 0 완료: 계약을 모두 채움
@@ -15,39 +15,12 @@ import pathlib
 import re
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from mdlib import section, table_rows  # noqa: E402
+
 DONE, INCOMPLETE, INVALID = 0, 1, 2
 STATES = {"해당 있음", "해당 없음", "모름-실측함", "모름-실측 대기"}
-CHECKLIST = pathlib.Path(__file__).resolve().parent.parent / "skills" / "architect" / "checklist.md"
-
-
-def table_rows(lines):
-    """마크다운 표의 데이터 행을 칸 목록으로 돌려준다. 머리글과 구분선은 건너뛴다."""
-    rows = []
-    for line in lines:
-        s = line.strip()
-        if not s.startswith("|"):
-            if rows:
-                break
-            continue
-        cells = [c.strip() for c in s.strip("|").split("|")]
-        if all(re.fullmatch(r":?-+:?", c) for c in cells if c):
-            continue
-        rows.append(cells)
-    return rows[1:]  # 첫 행은 머리글
-
-
-def section(lines, title, level):
-    """제목(level 개의 #) 아래부터 같은 수준 이상의 다음 제목 전까지."""
-    out, inside = [], False
-    pat = re.compile(r"^(#{1,%d}) " % level)
-    for line in lines:
-        if inside and pat.match(line):
-            break
-        if inside:
-            out.append(line)
-        elif line.strip() == "#" * level + " " + title:
-            inside = True
-    return out if inside else None
+CHECKLIST = pathlib.Path(__file__).resolve().parent.parent / "contracts" / "architect-checklist.md"
 
 
 def load_perspectives(path=CHECKLIST):
