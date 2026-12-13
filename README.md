@@ -15,7 +15,8 @@
 | spec | 0.3.0: 필요한 것만 묻는 인터뷰, 요구·결정·이유, 기대값과 경계 조건, 실행 환경·스택·비기능 전제, 승인 상태, 계약 검사 |
 | architect | 0.2.0: 전제 목록, 관점 24개 점검표, 스택별 함정 목록, 방안 비교, 실측, 다른 모델의 적대적 리뷰, 계약 검사 |
 | design | 0.4.0: 목업 3안을 보고 고르기, 화면 상태·반응형·접근성, DESIGN.md(Impeccable 형식). 카트리지 `default`, `impeccable` |
-| intake · build · verify · ship · operate · next | 아직 없음 |
+| build | 0.5.0: 기대값을 먼저 테스트로(번호로 추적), 실패 확인 후 구현, 테스트 약화 감시, 커밋은 제안만 |
+| intake · verify · ship · operate · next | 아직 없음 |
 
 ## 설치
 
@@ -75,6 +76,14 @@ npx impeccable install -y --providers=claude --scope=project
 echo "design: impeccable" >> .a2z/cartridges.yml
 ```
 
+## build 쓰기
+
+```
+/a2z-factory:build docs/spec/<기능>.md
+```
+
+스펙이 승인되고 미확인이 없어야 시작합니다. 기대값 번호(`E1`…)를 테스트에 적어 추적하고, 테스트 명령은 서비스 `CLAUDE.md`의 `- 테스트: <명령>` 줄을 씁니다. 커밋은 하지 않고 메시지만 제안합니다.
+
 ## architect 쓰기
 
 ```
@@ -89,6 +98,7 @@ echo "design: impeccable" >> .a2z/cartridges.yml
 python3 scripts/check-spec.py docs/spec/<기능>.md        # 0 완료 · 1 미완 · 2 형식 오류
 python3 scripts/check-design.py docs/spec/<기능>.md
 python3 scripts/check-architect.py docs/spec/<기능>.md
+python3 scripts/check-build.py docs/spec/<기능>.md --base <시작 커밋|EMPTY>
 ```
 
 ## 개발

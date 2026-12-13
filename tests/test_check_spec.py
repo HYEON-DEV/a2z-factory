@@ -14,9 +14,9 @@ spec.loader.exec_module(cs)
 
 REQ = [("R1", "마감일을 정할 수 있다", "날짜만, 시각 없음", "사용자가 하루 단위로 생각한다"),
        ("R2", "지난 일은 빨갛게 보인다", "오늘 자정 기준", "늦은 일을 놓치지 않게")]
-EXP = [("R1", "마감일 2026-12-20 입력", "저장되고 목록에 보임"),
-       ("R1", "빈 값", "마감일 없음으로 저장"),
-       ("R2", "마감일이 어제", "빨간색")]
+EXP = [("E1", "R1", "마감일 2026-12-20 입력", "저장되고 목록에 보임"),
+       ("E2", "R1", "빈 값", "마감일 없음으로 저장"),
+       ("E3", "R2", "마감일이 어제", "빨간색")]
 PRE = [("배포: 로컬 docker compose", "확인됨", "사용자 답변"),
        ("시간대: Asia/Seoul 고정", "미확인", "해외 사용자 계획 모름")]
 
@@ -30,7 +30,7 @@ def build(state="승인 (2026-12-14)", req=REQ, exp=EXP, pre=PRE, unknown=("없�
         out += ["## 요구", "", "| 번호 | 요구 | 결정 | 이유 |", "|---|---|---|---|"]
         out += [f"| {' | '.join(r)} |" for r in req] + [""]
     if "기대값" not in drop:
-        out += ["## 기대값", "", "| 요구 | 입력·상황 | 기대 |", "|---|---|---|"]
+        out += ["## 기대값", "", "| 번호 | 요구 | 입력·상황 | 기대 |", "|---|---|---|---|"]
         out += [f"| {' | '.join(r)} |" for r in exp] + [""]
     if "전제" not in drop:
         out += ["## 전제", "", "| 전제 | 상태 | 근거 |", "|---|---|---|"]
@@ -69,19 +69,27 @@ class CheckSpecTest(unittest.TestCase):
         self.assertEqual(self.code(build(req=req)), cs.INVALID)
 
     def test_requirement_without_expectation(self):
-        exp = [e for e in EXP if e[0] != "R2"]
+        exp = [e for e in EXP if e[1] != "R2"]
         self.assertEqual(self.code(build(exp=exp)), cs.INVALID)
 
     def test_expectation_row_for_two_requirements(self):
-        exp = [("R1, R2", "마감일이 어제", "저장되고 빨간색")]
+        exp = [("E1", "R1, R2", "마감일이 어제", "저장되고 빨간색")]
         self.assertEqual(self.code(build(exp=exp)), cs.DONE)
 
     def test_expectation_for_unknown_requirement(self):
-        exp = EXP + [("R9", "x", "y")]
+        exp = EXP + [("E4", "R9", "x", "y")]
         self.assertEqual(self.code(build(exp=exp)), cs.INVALID)
 
     def test_empty_expectation_cell(self):
-        exp = EXP + [("R1", "공백만", "")]
+        exp = EXP + [("E4", "R1", "공백만", "")]
+        self.assertEqual(self.code(build(exp=exp)), cs.INVALID)
+
+    def test_bad_expectation_id(self):
+        exp = EXP + [("4", "R1", "x", "y")]
+        self.assertEqual(self.code(build(exp=exp)), cs.INVALID)
+
+    def test_duplicate_expectation_id(self):
+        exp = EXP + [("E1", "R1", "x", "y")]
         self.assertEqual(self.code(build(exp=exp)), cs.INVALID)
 
     def test_bad_premise_state(self):

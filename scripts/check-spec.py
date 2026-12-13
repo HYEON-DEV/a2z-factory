@@ -54,15 +54,21 @@ def check(text):
             ids.append(rid)
 
     exp = section(lines, "기대값", 2)
-    covered = set()
+    covered, eids = set(), set()
     if exp is None:
         errors.append("'## 기대값' 절이 없음")
     else:
         for r in table_rows(exp):
-            if len(r) < 3 or not all(r[:3]):
-                errors.append(f"기대값 행에 빈 칸이 있음: {' | '.join(r)}")
+            if len(r) < 4 or not all(r[:4]):
+                errors.append(f"기대값 행의 칸이 4개가 아니거나 빈 칸이 있음: {' | '.join(r)}")
                 continue
-            for rid in re.split(r"[,\s]+", r[0].strip()):
+            eid = r[0]
+            if not re.fullmatch(r"E\d+", eid):
+                errors.append(f"기대값 번호는 E1, E2… 형식: '{eid}'")
+            elif eid in eids:
+                errors.append(f"기대값 번호가 겹침: {eid}")
+            eids.add(eid)
+            for rid in re.split(r"[,\s]+", r[1].strip()):
                 if rid and rid not in ids:
                     errors.append(f"기대값이 없는 요구 번호를 가리킴: {rid}")
                 covered.add(rid)
