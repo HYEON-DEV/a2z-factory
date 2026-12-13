@@ -14,7 +14,8 @@
 |---|---|
 | spec | 0.3.0: 필요한 것만 묻는 인터뷰, 요구·결정·이유, 기대값과 경계 조건, 실행 환경·스택·비기능 전제, 승인 상태, 계약 검사 |
 | architect | 0.2.0: 전제 목록, 관점 24개 점검표, 스택별 함정 목록, 방안 비교, 실측, 다른 모델의 적대적 리뷰, 계약 검사 |
-| intake · design · build · verify · ship · operate · next | 아직 없음 |
+| design | 0.4.0: 목업 3안을 보고 고르기, 화면 상태·반응형·접근성, DESIGN.md(Impeccable 형식). 카트리지 `default`, `impeccable` |
+| intake · build · verify · ship · operate · next | 아직 없음 |
 
 ## 설치
 
@@ -59,6 +60,21 @@ design: impeccable
 
 결과는 `docs/spec/<기능>.md`에 남습니다. 승인하면 상태가 `승인 (날짜)`로 바뀝니다.
 
+## design 쓰기
+
+```
+/a2z-factory:design docs/spec/<기능>.md
+```
+
+목업 3안이 `.a2z/tmp/mockups/<기능>/`에 생기고 브라우저로 열립니다(커밋하지 않음). 고른 안은 기능 스펙의 "화면" 절에, 서비스 디자인 기준은 `DESIGN.md`에 남습니다.
+
+Impeccable 카트리지를 쓰려면 그 서비스 저장소에만 설치합니다.
+
+```bash
+npx impeccable install -y --providers=claude --scope=project
+echo "design: impeccable" >> .a2z/cartridges.yml
+```
+
 ## architect 쓰기
 
 ```
@@ -71,6 +87,7 @@ design: impeccable
 
 ```bash
 python3 scripts/check-spec.py docs/spec/<기능>.md        # 0 완료 · 1 미완 · 2 형식 오류
+python3 scripts/check-design.py docs/spec/<기능>.md
 python3 scripts/check-architect.py docs/spec/<기능>.md
 ```
 
