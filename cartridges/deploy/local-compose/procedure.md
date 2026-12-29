@@ -32,10 +32,10 @@ curl -fsS http://127.0.0.1:<포트>/health
 
 ## 롤백
 
-배포 전에 `git tag deploy-<날짜시각>`을 남긴다. 되돌릴 때:
+`deploy-*` 태그는 배포 후 확인이 통과한 버전이다. `git tag --list 'deploy-*' --sort=-creatordate`의 맨 위로 되돌린다.
 
 ```bash
-git checkout <이전 deploy 태그> && docker compose up -d --build --wait
+git checkout <맨 위 deploy 태그> && docker compose up -d --build --wait
 ```
 
 DB 마이그레이션이 있었으면 되돌리기 전에 백업에서 복구할지 사람이 정한다.
@@ -53,10 +53,10 @@ DB 마이그레이션이 있었으면 되돌리기 전에 백업에서 복구할
 ## 2. 배포
 
 - 사람에게 "로컬 docker compose로 <서비스>를 다시 띄울까요?"라고 묻는다.
-- 승인되면 태그를 남기고 runbook "배포" 절을 실행한다.
+- 승인되면 runbook "배포" 절을 실행한다.
 
 ## 3. 배포 후 확인
 
 - runbook "배포 후 확인" 절을 실행한다.
-- 통과하면 배포한 PR이 있으면 `gh pr comment`로 결과를 남긴다.
+- 통과하면 계약대로 `deploy-*` 태그를 남긴다. 배포한 PR이 있으면 `gh pr comment`로 결과를 남긴다.
 - 실패하면 `docker compose logs --tail 100 <웹 서비스>`를 보여 주고 롤백을 제안한다.
