@@ -12,6 +12,7 @@
 
 | 단계 | 상태 |
 |---|---|
+| start | 0.12.0: 새 서비스를 대화로 시작한다. 문제를 실제로 확인하고, 방식을 비교해 고르고, 목적·만들 기능 순서를 `docs/spec.md` 한 장에 정한다 |
 | intake | 0.9.0: 이슈나 글 요청을 종류·위험·단계로 가르고, 같은 일·너무 큰 일을 걸러 브랜치·worktree·기능 스펙 뼈대를 연다. PR이 병합되면 이슈가 닫힌다 |
 | spec | 0.3.0: 필요한 것만 묻는 인터뷰, 요구·결정·이유, 기대값과 경계 조건, 실행 환경·스택·비기능 전제, 승인 상태, 계약 검사 |
 | architect | 0.2.0: 전제 목록, 관점 24개 점검표, 스택별 함정 목록, 방안 비교, 실측, 다른 모델의 적대적 리뷰, 계약 검사 |
@@ -58,6 +59,22 @@ traps/                         스택별 함정 목록
 spec: default
 design: impeccable
 ```
+
+## 시작하기
+
+새 서비스는 대화로 시작합니다. GitHub 이슈나 저장소가 없어도 됩니다.
+
+```
+/a2z-flow:start <만들고 싶은 것이나 불편한 점>
+```
+
+방식과 만들 기능 순서가 정해지면, 기능마다 작업을 하나씩 엽니다. 이미 있는 서비스는 여기서 시작합니다. 글과 이슈 번호를 모두 받습니다.
+
+```
+/a2z-flow:intake <요청 글 또는 이슈 번호>
+```
+
+그다음은 열린 worktree에서 spec → design → architect → build → verify → ship 순서입니다. 순서를 모르겠으면 `/a2z-flow:next`를 부릅니다.
 
 ## spec 쓰기
 
@@ -157,6 +174,7 @@ python3 scripts/next.py --repo <서비스 저장소>          # --json, --no-git
 계약 검사는 따로 돌릴 수도 있습니다.
 
 ```bash
+python3 scripts/check-start.py docs/spec.md
 python3 scripts/check-intake.py docs/spec/<기능>.md      # 0 완료 · 1 미완 · 2 형식 오류 (worktree 안에서)
 python3 scripts/check-spec.py docs/spec/<기능>.md
 python3 scripts/check-design.py docs/spec/<기능>.md

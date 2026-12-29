@@ -36,7 +36,7 @@ def load(name):
     return mod
 
 
-C = {n: load(f"check-{n}") for n in ("intake", "spec", "design", "architect", "build", "verify", "ship", "deploy", "operate")}
+C = {n: load(f"check-{n}") for n in ("start", "intake", "spec", "design", "architect", "build", "verify", "ship", "deploy", "operate")}
 
 
 def git(repo, *args):
@@ -332,6 +332,18 @@ def inspect(wt_info, main_repo, base, prs, deploy):
     return work
 
 
+def start_info(repo):
+    """start 가 쓴 목차의 상태와 아직 열지 않은 기능. 목차가 없거나 예전 형식이면 None."""
+    toc = repo / "docs" / "spec.md"
+    if not toc.is_file():
+        return None
+    text = toc.read_text(encoding="utf-8")
+    if section(text.splitlines(), "방식", 2) is None:
+        return None
+    code, msgs = C["start"].check(text)
+    return {"state": STATE[code], "messages": msgs, "planned": C["start"].planned(text)}
+
+
 def overlaps(works):
     """열린 작업 둘 이상이 같이 고치는 파일. 목차 docs/spec.md 는 모두 고치므로 뺀다."""
     by = {}
@@ -376,7 +388,7 @@ def collect(repo, github=True):
     free = [{**{k: i[k] for k in ("number", "title", "url", "createdAt")}, "labels": [l["name"] for l in i.get("labels") or []]}
             for i in issues if i["number"] not in taken
             and not any(re.search(rf"(?<!\d){i['number']}(?!\d)", n) for n in names)]
-    return {"works": works, "service": {"default_branch": default, "deploy": info, "operate": operate_info(main_repo, info["choice"])},
+    return {"works": works, "service": {"default_branch": default, "start": start_info(main_repo), "deploy": info, "operate": operate_info(main_repo, info["choice"])},
             "issues": free, "open_prs": open_prs, "overlaps": overlaps(works), "unknown": unknown}
 
 
@@ -395,11 +407,15 @@ def render(d):
         dep = s["deploy"]
         left = "모름" if dep["undeployed"] is None else f"{dep['undeployed']}개"
         out += ["", "# 서비스", "", f"- 배포 방법: {dep['choice'] or '미정'}, 마지막 배포: {dep['last_tag'] or '기록 없음'}, 배포 안 된 커밋: {left}"]
+        if s["start"] and s["start"]["state"] != "완료":
+            out.append(f"- 서비스 목차(start): {s['start']['state']}" + "".join(f" / {m}" for m in s["start"]["messages"]))
         if s["operate"]:
             out.append(f"- 운영 준비: {s['operate']['state']}" + "".join(f" / {m}" for m in s["operate"]["messages"]))
+    planned = (s or {}).get("start") or {"planned": []}
     for title, rows in (("같이 고치는 파일", [f"{f}: {', '.join(b)}" for f, b in d["overlaps"].items()]),
                         ("worktree 없는 열린 PR", [f"#{p['number']} {p['title']}" for p in d["open_prs"]]),
                         ("시작하지 않은 이슈", [f"#{i['number']} {i['title']}" for i in d["issues"]]),
+                        ("만들 기능 (목차 순서)", planned["planned"]),
                         ("확인하지 못한 것", d["unknown"])):
         if rows:
             out += ["", f"# {title}", ""] + [f"- {r}" for r in rows]

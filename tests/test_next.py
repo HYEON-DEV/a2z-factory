@@ -266,6 +266,16 @@ class StageTest(RepoCase):
         self.assertEqual(d["overlaps"], {"src/app.py": ["fix/12-delete", "feat/13-x"]})
         self.assertIn("1개 뒤처짐", d["works"][0]["notes"][0])
 
+    def test_planned_features_from_toc(self):
+        self.assertIsNone(nx.collect(self.repo, github=False)["service"]["start"])   # 예전 형식 목차
+        toc = load("fixture_start", ROOT / "tests" / "test_check_start.py").TOC
+        self.write(self.repo, "docs/spec.md", toc)
+        d = nx.collect(self.repo, github=False)
+        self.assertEqual(len(d["service"]["start"]["planned"]), 2)
+        self.assertIn("- 메모 자동 넣기", nx.render(d))
+        self.write(self.repo, "docs/spec.md", toc.replace("승인 (2026-12-29)", "초안"))
+        self.assertIn("서비스 목차(start): 미완", nx.render(nx.collect(self.repo, github=False)))
+
     def test_same_result_from_worktree(self):
         self.open()
         self.assertEqual(nx.collect(self.wt, github=False)["works"], nx.collect(self.repo, github=False)["works"])
