@@ -30,3 +30,14 @@ def section(lines, title, level):
         elif line.strip() == "#" * level + " " + title:
             inside = True
     return out if inside else None
+
+
+def issue_number(text):
+    """기능 스펙 머리의 '이슈: #<번호>' 줄에서 번호를 돌려준다. 없거나 로컬 요청이면 None."""
+    for line in text.splitlines():
+        if line.startswith("## "):
+            break
+        m = re.match(r"^이슈\s*:\s*#(\d+)\b", line.strip())
+        if m:
+            return int(m.group(1))
+    return None

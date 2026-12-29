@@ -12,6 +12,7 @@
 
 | 단계 | 상태 |
 |---|---|
+| intake | 0.9.0: 이슈나 글 요청을 종류·위험·단계로 가르고, 같은 일·너무 큰 일을 걸러 브랜치·worktree·기능 스펙 뼈대를 연다. PR이 병합되면 이슈가 닫힌다 |
 | spec | 0.3.0: 필요한 것만 묻는 인터뷰, 요구·결정·이유, 기대값과 경계 조건, 실행 환경·스택·비기능 전제, 승인 상태, 계약 검사 |
 | architect | 0.2.0: 전제 목록, 관점 24개 점검표, 스택별 함정 목록, 방안 비교, 실측, 다른 모델의 적대적 리뷰, 계약 검사 |
 | design | 0.4.0: 목업 3안을 보고 고르기, 화면 상태·반응형·접근성, DESIGN.md(Impeccable 형식). 카트리지 `default`, `impeccable` |
@@ -21,7 +22,7 @@
 | deploy | 0.8.0: 배포 방법을 처음 한 번 묻고 카트리지로 기록, 배포·배포 후 확인·롤백·관측을 runbook에. 카트리지 `local-compose`, `default`(직접 적은 명령), `none` |
 | operate | 0.8.0: setup(알림·장애 대응·백업과 실제 복구 연습·로깅 규칙), report(정상·주의·확인 필요와 할 일 3개), incident |
 | 가드레일 훅 | 0.7.0: 배포·삭제·DB 변경·강제 푸시·병합 명령은 실행 전에 확인 요청 |
-| intake · next | 아직 없음 |
+| next | 아직 없음 |
 
 ## 설치
 
@@ -144,7 +145,8 @@ AI API 키 없이 돕니다. 사람이 없을 때의 알림은 AI 없는 스크�
 계약 검사는 따로 돌릴 수도 있습니다.
 
 ```bash
-python3 scripts/check-spec.py docs/spec/<기능>.md        # 0 완료 · 1 미완 · 2 형식 오류
+python3 scripts/check-intake.py docs/spec/<기능>.md      # 0 완료 · 1 미완 · 2 형식 오류 (worktree 안에서)
+python3 scripts/check-spec.py docs/spec/<기능>.md
 python3 scripts/check-design.py docs/spec/<기능>.md
 python3 scripts/check-architect.py docs/spec/<기능>.md
 python3 scripts/check-build.py docs/spec/<기능>.md --base <시작 커밋|EMPTY>
