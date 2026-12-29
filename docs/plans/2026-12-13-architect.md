@@ -1,6 +1,6 @@
 # architect 구현 계획
 
-설계 문서 `docs/design/2026-12-09-a2z-factory-design.md`의 "시니어 기술 판단 (architect 기본 카트리지)"를 처음으로 만든다. architect는 단독으로도 쓸 수 있어야 하므로, 다른 단계나 카트리지 설정 파일이 없어도 동작하게 만든다.
+설계 문서 `docs/design/2026-12-09-a2z-flow-design.md`의 "시니어 기술 판단 (architect 기본 카트리지)"를 처음으로 만든다. architect는 단독으로도 쓸 수 있어야 하므로, 다른 단계나 카트리지 설정 파일이 없어도 동작하게 만든다.
 
 ## 목표
 

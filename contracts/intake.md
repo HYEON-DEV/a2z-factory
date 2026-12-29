@@ -69,5 +69,5 @@ worktree를 저장소 밖 형제 폴더에 두는 이유는 저장소의 `.gitig
 미확인으로 넘긴 것: <있으면 하나씩>
 카트리지: <이름>
 계약 검사: 완료 / 미완(<이유>)
-다음: cd <worktree> 후 /a2z-factory:spec docs/spec/<요약>.md
+다음: cd <worktree> 후 /a2z-flow:spec docs/spec/<요약>.md
 ```

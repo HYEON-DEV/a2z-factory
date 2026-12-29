@@ -41,7 +41,7 @@
 
 ## 5. 적대적 리뷰
 
-Agent 도구로 `a2z-factory:adversary`를 부른다. 모델은 architect와 같은 규칙이다: 세션이 Opus면 `fable`, Fable이면 `opus`, 그 밖이면 `opus`.
+Agent 도구로 `a2z-flow:adversary`를 부른다. 모델은 architect와 같은 규칙이다: 세션이 Opus면 `fable`, Fable이면 `opus`, 그 밖이면 `opus`.
 
 - 넘기는 것: 기능 스펙의 요구·기대값 표, 테스트 코드, `git diff <시작 커밋>`(새 파일 포함), 모은 증거 표. 앞선 대화는 넘기지 않는다.
 - 지시: "verify 모드로 이 변경을 깨 봐." 에이전트 파일의 verify 모드 절을 따르게 한다.

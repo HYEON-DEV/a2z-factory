@@ -1,6 +1,6 @@
 ---
 name: adversary
-description: a2z-factory의 적대적 리뷰어. architect 단계에서는 기술 결정 절을 받아 실제 환경에서 그 설계가 틀리는 경우를, verify 단계에서는 변경과 테스트를 받아 기대값과 어긋나거나 빠진 조건을 찾는다. 스킬이 세션과 다른 모델로 부른다.
+description: a2z-flow의 적대적 리뷰어. architect 단계에서는 기술 결정 절을 받아 실제 환경에서 그 설계가 틀리는 경우를, verify 단계에서는 변경과 테스트를 받아 기대값과 어긋나거나 빠진 조건을 찾는다. 스킬이 세션과 다른 모델로 부른다.
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
 color: red
 ---
