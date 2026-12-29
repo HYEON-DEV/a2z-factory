@@ -22,7 +22,7 @@
 | deploy | 0.8.0: 배포 방법을 처음 한 번 묻고 카트리지로 기록, 배포·배포 후 확인·롤백·관측을 runbook에. 카트리지 `local-compose`, `default`(직접 적은 명령), `none` |
 | operate | 0.8.0: setup(알림·장애 대응·백업과 실제 복구 연습·로깅 규칙), report(정상·주의·확인 필요와 할 일 3개), incident |
 | 가드레일 훅 | 0.7.0: 배포·삭제·DB 변경·강제 푸시·병합 명령은 실행 전에 확인 요청 |
-| next | 아직 없음 |
+| next | 0.11.0: 열린 worktree마다 스펙·계약 검사·PR을 읽어 다음 단계를 정하고, 지금 할 일을 세 개까지 고른다. 읽기만 한다 |
 
 ## 설치
 
@@ -129,6 +129,18 @@ claude mcp add playwright --scope project -- npx -y @playwright/mcp@0.0.87 --hea
 ```
 
 AI API 키 없이 돕니다. 사람이 없을 때의 알림은 AI 없는 스크립트(`ops-collect.py`)와 GitHub Actions 예약 실행이 맡고, 판단과 할 일 3개는 세션에서 냅니다.
+
+## next 쓰기
+
+```
+/a2z-flow:next
+```
+
+열린 작업이 여럿일 때 무엇부터 할지 알려 줍니다. 표만 보려면 스크립트를 바로 돌립니다(AI 없음).
+
+```bash
+python3 scripts/next.py --repo <서비스 저장소>          # --json, --no-github
+```
 
 ## 가드레일 훅
 
