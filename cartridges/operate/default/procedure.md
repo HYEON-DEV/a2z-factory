@@ -2,7 +2,7 @@
 
 배포된 서비스를 운영한다. 형식과 조건은 `<플러그인 루트>/contracts/operate.md`, 점검 항목은 이 폴더의 `checklist.md`다. 인자의 첫 낱말로 모드를 고른다: `setup`, `report`, `incident <증상>`. 없으면 `report`다.
 
-`.a2z/cartridges.yml`이 `deploy: none`이면 운영할 서비스가 없다고 알리고 끝낸다. `deploy:` 줄이 없거나 runbook에 "관측" 절이 없으면 `/a2z-factory:deploy`를 먼저 하라고 알리고 멈춘다.
+`.a2z/cartridges.yml`이 `deploy: none`이면 운영할 서비스가 없다고 알리고 끝낸다. `deploy:` 줄이 없거나 runbook에 "관측" 절이 없으면 `/a2z-flow:deploy`를 먼저 하라고 알리고 멈춘다.
 
 ## setup (처음 한 번, 배포 방식이 바뀌면 다시)
 
@@ -28,7 +28,7 @@
      4. 핵심 테이블의 행 수나 최근 기록을 원본과 비교한다.
      5. 임시 DB는 지운다(묻고).
    - 결과를 `- 마지막 복구 연습: <날짜>, 결과: 성공|실패, <비교한 것>`으로 runbook에 남긴다.
-5. 계약 검사 후, 사람에게 매일 보고를 켜는 명령(`/loop 24h /a2z-factory:operate report`)을 알려 준다.
+5. 계약 검사 후, 사람에게 매일 보고를 켜는 명령(`/loop 24h /a2z-flow:operate report`)을 알려 준다.
 
 ## report (매일)
 

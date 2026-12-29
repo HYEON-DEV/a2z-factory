@@ -1,4 +1,4 @@
-# a2z-factory
+# a2z-flow
 
 혼자서 서비스 하나를 기획부터 운영까지(A to Z) 만들고 굴리기 위한 Claude Code 플러그인입니다.
 
@@ -6,7 +6,7 @@
 - 모든 결정에는 이유가 붙고, 결정은 기능 스펙에 남습니다. git 이력이 곧 결정의 역사입니다.
 - 단계마다 읽는 것·남기는 것·끝나는 조건(슬롯)이 정해져 있습니다. 실제로 일하는 스킬(카트리지)은 바꿔 끼울 수 있습니다.
 
-설계: [`docs/design/2026-12-09-a2z-factory-design.md`](docs/design/2026-12-09-a2z-factory-design.md)
+설계: [`docs/design/2026-12-09-a2z-flow-design.md`](docs/design/2026-12-09-a2z-flow-design.md)
 
 ## 지금 있는 것
 
@@ -28,17 +28,17 @@
 
 ```bash
 # 마켓플레이스 등록 (한 번)
-claude plugin marketplace add HYEON-DEV/a2z-factory
+claude plugin marketplace add HYEON-DEV/a2z-flow
 
 # 쓸 저장소 안에서, 그 저장소에만 설치
-claude plugin install a2z-factory@a2z-factory --scope project   # 저장소에 설정이 커밋됨
-claude plugin install a2z-factory@a2z-factory --scope local     # 나에게만
+claude plugin install a2z-flow@a2z-flow --scope project   # 저장소에 설정이 커밋됨
+claude plugin install a2z-flow@a2z-flow --scope local     # 나에게만
 ```
 
 설치하지 않고 한 세션만 써 보려면:
 
 ```bash
-claude --plugin-dir /path/to/a2z-factory
+claude --plugin-dir /path/to/a2z-flow
 ```
 
 ## 구조
@@ -62,7 +62,7 @@ design: impeccable
 ## spec 쓰기
 
 ```
-/a2z-factory:spec <요청 또는 이슈 번호>
+/a2z-flow:spec <요청 또는 이슈 번호>
 ```
 
 결과는 `docs/spec/<기능>.md`에 남습니다. 승인하면 상태가 `승인 (날짜)`로 바뀝니다.
@@ -70,7 +70,7 @@ design: impeccable
 ## design 쓰기
 
 ```
-/a2z-factory:design docs/spec/<기능>.md
+/a2z-flow:design docs/spec/<기능>.md
 ```
 
 목업 3안이 `.a2z/tmp/mockups/<기능>/`에 생기고 브라우저로 열립니다(커밋하지 않음). 고른 안은 기능 스펙의 "화면" 절에, 서비스 디자인 기준은 `DESIGN.md`에 남습니다.
@@ -85,7 +85,7 @@ echo "design: impeccable" >> .a2z/cartridges.yml
 ## build 쓰기
 
 ```
-/a2z-factory:build docs/spec/<기능>.md
+/a2z-flow:build docs/spec/<기능>.md
 ```
 
 스펙이 승인되고 미확인이 없어야 시작합니다. 기대값 번호(`E1`…)를 테스트에 적어 추적하고, 테스트 명령은 서비스 `CLAUDE.md`의 `- 테스트: <명령>` 줄을 씁니다. 커밋은 하지 않고 메시지만 제안합니다.
@@ -93,7 +93,7 @@ echo "design: impeccable" >> .a2z/cartridges.yml
 ## verify 쓰기
 
 ```
-/a2z-factory:verify docs/spec/<기능>.md --base <build 시작 커밋>
+/a2z-flow:verify docs/spec/<기능>.md --base <build 시작 커밋>
 ```
 
 증거와 PR 본문 초안은 `.a2z/tmp/evidence/<기능>/`에 생깁니다(커밋하지 않음). 화면 증거는 Playwright MCP로 찍습니다. 그 서비스 저장소에만 붙입니다.
@@ -107,7 +107,7 @@ claude mcp add playwright --scope project -- npx -y @playwright/mcp@0.0.87 --hea
 ## ship 쓰기
 
 ```
-/a2z-factory:ship docs/spec/<기능>.md
+/a2z-flow:ship docs/spec/<기능>.md
 ```
 
 병합은 사람이 합니다. push와 PR 만들기는 하기 전에 묻습니다.
@@ -115,7 +115,7 @@ claude mcp add playwright --scope project -- npx -y @playwright/mcp@0.0.87 --hea
 ## deploy 쓰기
 
 ```
-/a2z-factory:deploy [PR 번호]
+/a2z-flow:deploy [PR 번호]
 ```
 
 처음 부르면 배포 방법을 묻고 `.a2z/cartridges.yml`에 `deploy: <카트리지>`로 남깁니다. 이후에는 묻지 않고 그대로 배포합니다. 회사·개인 환경에 묶인 배포 방법은 공개 플러그인에 두지 않고 비공개 카트리지 폴더(`~/.a2z/cartridges/deploy/<이름>/procedure.md`)에 둡니다.
@@ -123,9 +123,9 @@ claude mcp add playwright --scope project -- npx -y @playwright/mcp@0.0.87 --hea
 ## operate 쓰기
 
 ```
-/a2z-factory:operate setup              # 처음 한 번
-/loop 24h /a2z-factory:operate report   # 매일 보고 (세션 안)
-/a2z-factory:operate incident <증상>
+/a2z-flow:operate setup              # 처음 한 번
+/loop 24h /a2z-flow:operate report   # 매일 보고 (세션 안)
+/a2z-flow:operate incident <증상>
 ```
 
 AI API 키 없이 돕니다. 사람이 없을 때의 알림은 AI 없는 스크립트(`ops-collect.py`)와 GitHub Actions 예약 실행이 맡고, 판단과 할 일 3개는 세션에서 냅니다.
@@ -137,7 +137,7 @@ AI API 키 없이 돕니다. 사람이 없을 때의 알림은 AI 없는 스크�
 ## architect 쓰기
 
 ```
-/a2z-factory:architect <기능 또는 질문> [스펙 파일 경로]
+/a2z-flow:architect <기능 또는 질문> [스펙 파일 경로]
 ```
 
 결과는 `docs/spec/<기능>.md`의 "기술 결정" 절에 남습니다. 사람에게는 결정·이유·조건 3줄과 실측 결과만 보여 줍니다.
@@ -169,6 +169,6 @@ claude plugin validate .
 
 ```bash
 rsync -a --exclude traps --exclude .git ./ /tmp/a2z-no-traps/ && mkdir /tmp/a2z-no-traps/traps
-cd <빈 폴더> && claude -p "/a2z-factory:architect scenario.md 의 요청을 설계해 줘" \
+cd <빈 폴더> && claude -p "/a2z-flow:architect scenario.md 의 요청을 설계해 줘" \
   --plugin-dir /tmp/a2z-no-traps --setting-sources project,local --permission-mode acceptEdits
 ```

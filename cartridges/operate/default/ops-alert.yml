@@ -1,4 +1,4 @@
-# a2z-factory operate: 매일 관측 수집과 알림 (AI 없음)
+# a2z-flow operate: 매일 관측 수집과 알림 (AI 없음)
 # operate setup 이 서비스 저장소 .github/workflows/ops-alert.yml 로 복사한다.
 # 관측 명령이 GitHub 실행기에서 닿을 수 있는 소스(공개 주소)일 때만 쓴다.
 # 이상이 있으면 "운영 알림" 이슈를 열거나 댓글을 단다. GitHub 알림 메일이 곧 알림이다.

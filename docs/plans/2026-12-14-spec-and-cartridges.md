@@ -1,6 +1,6 @@
 # spec 단계와 카트리지 구조 구현 계획
 
-설계 문서 `docs/design/2026-12-09-a2z-factory-design.md`의 "단계별 계약"과 "교체 가능 구조"를 따른다. spec 슬롯을 만들면서 슬롯이 둘이 되므로, 카트리지 설정과 어댑터 구조를 이번에 같이 만든다.
+설계 문서 `docs/design/2026-12-09-a2z-flow-design.md`의 "단계별 계약"과 "교체 가능 구조"를 따른다. spec 슬롯을 만들면서 슬롯이 둘이 되므로, 카트리지 설정과 어댑터 구조를 이번에 같이 만든다.
 
 ## 목표
 
@@ -19,7 +19,7 @@
 - **파일 구조로 슬롯과 카트리지를 나눈다.**
   - `skills/<슬롯>/SKILL.md`는 슬롯이다. 설정을 읽어 카트리지를 고르고, 끝나면 계약 검사를 돌린다.
   - 카트리지 절차는 `cartridges/<슬롯>/<이름>/`에 둔다.
-  - architect의 지금 절차는 `cartridges/architect/default/`로 옮긴다. 사용법(`/a2z-factory:architect`)은 그대로다.
+  - architect의 지금 절차는 `cartridges/architect/default/`로 옮긴다. 사용법(`/a2z-flow:architect`)은 그대로다.
 - **설정 파일은 서비스 저장소의 `.a2z/cartridges.yml`이다.**
   - 줄마다 `슬롯: 카트리지` 한 쌍만 쓰는 평평한 형식이다. 표준 라이브러리로 읽기 위해서다.
   - 파일이 없거나 슬롯이 빠지면 `default`를 쓴다.

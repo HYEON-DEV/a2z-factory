@@ -1,6 +1,6 @@
-# a2z-factory 설계
+# a2z-flow 설계
 
-1인이 서비스 하나를 기획부터 운영까지(A to Z) 만들고 굴리기 위한 Claude Code 플러그인. 작성 2026-12-09.
+1인이 서비스 하나를 기획부터 운영까지(A to Z) 만들고 굴리기 위한 Claude Code 플러그인. 작성 2026-12-09. 처음 이름은 a2z-factory였고 2026-12-29에 a2z-flow로 바꿨다(사용자 결정).
 
 ## 1. 의도와 이유
 
@@ -34,7 +34,7 @@
 
 ## 3. 제약
 
-- Claude Code 플러그인 형식(skills, agents, hooks). 개인 GitHub HYEON-DEV/a2z-factory, 로컬 `~/dev/side/a2z-factory`.
+- Claude Code 플러그인 형식(skills, agents, hooks). 개인 GitHub HYEON-DEV/a2z-flow, 로컬 `~/dev/side/a2z-flow`.
 - 처음부터 여러 작업을 병렬로 진행한다(Orca, worktree). 사용자 결정.
 - 다른 모델 리뷰는 Claude 안에서: 만든 쪽과 다른 Claude 모델 + 새 컨텍스트 서브에이전트.
 
@@ -176,7 +176,7 @@ architect → spec → design → 나머지. 가장 큰 불만(기술 판단)부
 
 ## 12. 결정된 것 / 만드는 사람에게 맡기는 것
 
-**사용자가 결정한 것**: 처음부터 병렬 작업, 목적, 세 가지 불만, Claude 전용, 개인 GitHub, Pavan 7개 층 뼈대 + 이호연 원칙, 사람에게 오는 세 가지, 스펙에 이유 포함(git 이력 = 역사), 교체 가능 구조, design 초기 카트리지 Impeccable, 장애 훈련 제외, 저장소 이름 a2z-factory.
+**사용자가 결정한 것**: 처음부터 병렬 작업, 목적, 세 가지 불만, Claude 전용, 개인 GitHub, Pavan 7개 층 뼈대 + 이호연 원칙, 사람에게 오는 세 가지, 스펙에 이유 포함(git 이력 = 역사), 교체 가능 구조, design 초기 카트리지 Impeccable, 장애 훈련 제외, 저장소 이름 a2z-flow.
 
 **제안으로 채운 것 (사용자 확인 필요 시 수정)**: 파일 구성(스펙 목차 + 기능별, DESIGN.md, runbook, CLAUDE.md), 훅 2개로 시작, 단계 목록과 계약 표, 관점 점검표 항목, 다른 모델 = 다른 Claude 모델.
 

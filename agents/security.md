@@ -1,6 +1,6 @@
 ---
 name: security
-description: a2z-factory ship 단계의 출시 전 보안 점검자. 서비스 저장소와 기능 스펙을 읽어 사용자 권한 관점과 서비스 관점의 위험 목록, 실패 테스트 제안을 낸다. 코드는 고치지 않는다. ship 스킬이 세션과 다른 모델로 부른다.
+description: a2z-flow ship 단계의 출시 전 보안 점검자. 서비스 저장소와 기능 스펙을 읽어 사용자 권한 관점과 서비스 관점의 위험 목록, 실패 테스트 제안을 낸다. 코드는 고치지 않는다. ship 스킬이 세션과 다른 모델로 부른다.
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
 color: orange
 ---

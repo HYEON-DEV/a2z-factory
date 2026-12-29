@@ -17,8 +17,8 @@ AI API 키를 쓰지 않는다(사용자 결정).
 | 일 | 어디서 | AI |
 |---|---|---|
 | 관측 수집과 알림 | GitHub Actions 예약 실행 또는 손으로 `ops-collect.py` | 없음 |
-| 매일 보고(판단, 할 일 3개) | Claude Code 세션의 `/loop 24h /a2z-factory:operate report` | 세션 |
-| 장애 대응 | 세션의 `/a2z-factory:operate incident <증상>` | 세션 |
+| 매일 보고(판단, 할 일 3개) | Claude Code 세션의 `/loop 24h /a2z-flow:operate report` | 세션 |
+| 장애 대응 | 세션의 `/a2z-flow:operate incident <증상>` | 세션 |
 
 ## runbook의 operate 절
 
@@ -68,7 +68,7 @@ setup:
 알림: <방식>   닿지 않는 것: <있으면>
 로깅 규칙: CLAUDE.md "로깅" 절 <새로 만듦 / 그대로>
 복구 연습: <날짜> <성공/실패> — <비교한 것>
-매일 보고 켜기: /loop 24h /a2z-factory:operate report
+매일 보고 켜기: /loop 24h /a2z-flow:operate report
 계약 검사: 완료 / 미완(<이유>)
 ```
 

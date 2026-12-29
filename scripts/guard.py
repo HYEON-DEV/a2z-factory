@@ -140,7 +140,7 @@ def main():
         print(json.dumps({"hookSpecificOutput": {
             "hookEventName": "PreToolUse",
             "permissionDecision": "ask",
-            "permissionDecisionReason": f"a2z-factory 가드레일: {r}. 실행해도 되는지 확인이 필요합니다.",
+            "permissionDecisionReason": f"a2z-flow 가드레일: {r}. 실행해도 되는지 확인이 필요합니다.",
         }}, ensure_ascii=False))
     return 0
 

@@ -8,7 +8,7 @@
 
 ## 2. 출시 전 점검
 
-- **보안**: Agent 도구로 `a2z-factory:security` 에이전트를 부른다.
+- **보안**: Agent 도구로 `a2z-flow:security` 에이전트를 부른다.
   - 모델은 architect와 같은 규칙이다: 세션이 Opus면 `fable`, Fable이면 `opus`, 그 밖이면 `opus`.
   - 넘기는 것: 저장소 경로, 시작 커밋 이후 diff, 기능 스펙, 실행 환경 설명.
 - **미리보기, 성능·비용**: `checklist.md`로 직접 본다.
