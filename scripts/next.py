@@ -291,7 +291,7 @@ def operate_info(repo, choice):
 def inspect(wt_info, main_repo, base, prs, deploy):
     wt = pathlib.Path(wt_info["worktree"])
     branch = wt_info["branch"]
-    work = {"worktree": str(wt), "branch": branch, "issue": None, "kind": None, "risk": None, "spec": None,
+    work = {"worktree": str(wt), "branch": branch, "title": None, "dirty": None, "issue": None, "kind": None, "risk": None, "spec": None,
             "stages": [], "pr": None, "files": [], "notes": []}
     if "prunable" in wt_info or not wt.is_dir():
         work["next"] = step("정리", "사람", "폴더가 없는 worktree 기록 정리", [wt_info.get("prunable") or "폴더 없음"])
@@ -306,6 +306,7 @@ def inspect(wt_info, main_repo, base, prs, deploy):
     files = changed_files(wt, mb)
     work["files"] = files
     dirty = bool(git(wt, "status", "--porcelain"))
+    work["dirty"] = dirty
     head = git(wt, "rev-parse", "HEAD")
     behind = git(wt, "rev-list", "--count", f"HEAD..{base}")
     if behind and int(behind):
@@ -314,7 +315,8 @@ def inspect(wt_info, main_repo, base, prs, deploy):
     if spec:
         text = (wt / spec).read_text(encoding="utf-8")
         h = C["intake"].header(text)
-        work.update(spec=spec, issue=issue_number(text), kind=h.get("종류"), risk=h.get("위험"))
+        title = next((l[2:].strip() for l in text.splitlines() if l.startswith("# ")), None)
+        work.update(title=title, spec=spec, issue=issue_number(text), kind=h.get("종류"), risk=h.get("위험"))
     pr = prs.get(branch)
     if pr:
         work["pr"] = {k: pr.get(k) for k in ("number", "state", "url", "title")}
@@ -329,6 +331,8 @@ def inspect(wt_info, main_repo, base, prs, deploy):
     base_text = git(wt, "show", f"{mb}:{spec}")
     code_files = [f for f in files if is_code(f)]
     work["stages"], work["next"] = next_from_stages(wt, spec, text, base_text, mb, code_files)
+    if dirty and work["next"]["stage"] == "ship":
+        work["next"]["reasons"].append("커밋하지 않은 변경이 있음: PR 전에 커밋해야 함")
     return work
 
 

@@ -30,6 +30,8 @@ PR 본문 초안 `pr-body.md` 끝에 계약 형식의 "출시 판단" 절을 더
 
 ## 4. PR 만들기
 
+먼저 `git status --porcelain`을 본다. 커밋하지 않은 변경이 있으면 파일 목록과 커밋 메시지를 보여 주고 승인받아 커밋한다. 이 작업과 상관없어 보이는 파일은 넣지 않고 따로 묻는다. 비어 있을 때 아래로 간다.
+
 1. 사람에게 한 번 묻는다: "<브랜치>를 push하고 <기본 브랜치>로 PR을 만들까요?" 승인 없이 하지 않는다.
 2. `git push -u origin <브랜치>`
 3. `gh pr create --base <기본 브랜치> --head <브랜치> --title "<pr-body.md 첫 줄의 제목>" --body-file .a2z/tmp/evidence/<기능>/pr-body.md`
