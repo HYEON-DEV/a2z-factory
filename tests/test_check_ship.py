@@ -45,6 +45,28 @@ class CheckShipTest(unittest.TestCase):
     def test_missing_section(self):
         self.assertEqual(cs.check_pr("# x\n\n## 증거\n")[0], cs.INVALID)
 
+    def test_issue_needs_closes(self):
+        self.assertEqual(cs.check_pr(judgment(), issue=12)[0], cs.INVALID)
+        self.assertEqual(cs.check_pr("Closes #12\n\n" + judgment(), issue=12)[0], cs.DONE)
+        self.assertEqual(cs.check_pr("Closes #123\n\n" + judgment(), issue=12)[0], cs.INVALID)
+        self.assertEqual(cs.check_pr("fixes #12\n\n" + judgment(), issue=12)[0], cs.DONE)
+
+    def test_cli_issue_from_spec(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo = pathlib.Path(d)
+            (repo / "docs" / "spec").mkdir(parents=True)
+            (repo / "docs" / "spec" / "split.md").write_text("# 정산\n\n이슈: #7 (u)\n상태: 초안\n")
+            ev = repo / ".a2z" / "tmp" / "evidence" / "split"
+            ev.mkdir(parents=True)
+            (ev / "pr-body.md").write_text(judgment())
+            run = lambda: subprocess.run([sys.executable, str(SCRIPT), "docs/spec/split.md"],
+                                         cwd=repo, capture_output=True, text=True)
+            r = run()
+            self.assertEqual(r.returncode, cs.INVALID)
+            self.assertIn("Closes #7", r.stdout)
+            (ev / "pr-body.md").write_text("Closes #7\n\n" + judgment())
+            self.assertEqual(run().returncode, cs.DONE)
+
     def test_cli(self):
         with tempfile.TemporaryDirectory() as d:
             repo = pathlib.Path(d)

@@ -3,7 +3,7 @@
 어떤 카트리지를 끼우든 이 계약을 채워야 끝난다. ship은 출시 판단과 PR까지다. 사람이 병합한 뒤의 배포는 deploy 슬롯(`contracts/deploy.md`)이 한다. 배포 방법이 프로젝트마다 달라서 따로 바꿔 끼우기 위해서다.
 
 - 읽는 것: verify의 PR 본문 초안과 증거(`.a2z/tmp/evidence/<기능>/`), 기능 스펙, 서비스 `CLAUDE.md`
-- 남기는 것: PR 본문 초안의 "출시 판단" 절, GitHub PR
+- 남기는 것: PR 본문 초안의 "출시 판단" 절, 기능 스펙에 이슈가 있으면 `Closes #<번호>` 줄, GitHub PR
 - 끝나는 조건: `scripts/check-ship.py docs/spec/<기능>.md`가 완료(0), PR이 만들어짐
 
 ## 시작 조건
